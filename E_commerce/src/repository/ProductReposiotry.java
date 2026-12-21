@@ -1,5 +1,7 @@
 package repository;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import Validator.ProductValidator;
@@ -39,18 +41,81 @@ public class ProductReposiotry
 			System.out.println("Product Brand: "+p.getBrand());
 		}
 	}
-	public Product searchProductFromProductDB(String prodId) throws ProductNotFoundException
+	public Product searchProductFromProductDB(String prod) throws ProductNotFoundException
 	{
 		for(Product p :ProductDB.productDB )
 		{
-			if(p.getProdId().equals(prodId))
+			if(p.getProdId().toLowerCase().equals(prod.toLowerCase()))
 			{
+				return p;
+			}
+			
+			
+			else if(p.getProdName().toLowerCase().contains(prod.toLowerCase()))
+			{
+				return p;
+			}
+			else if(p.getCategory().toLowerCase().contains(prod.toLowerCase()))
+			{
+				return p;
+			}
+			else if(p.getBrand().toLowerCase().contains(prod.toLowerCase())) {
 				return p;
 			}
 		}
 		throw new ProductNotFoundException("Product is not available, try with different product id");
 		
 	}
+	
+	public List<Product> searchAllProductFromProductDB(String prod) throws ProductNotFoundException
+	{
+		List<Product>list=new ArrayList<>();
+		for(Product p :ProductDB.productDB )
+		{
+			if(p.getProdId().toLowerCase().equals(prod.toLowerCase()))
+			{
+				list.add(p);
+			}
+			else if(p.getProdName().toLowerCase().contains(prod.toLowerCase()))
+			{
+				list.add(p);
+			}
+			else if(p.getCategory().toLowerCase().contains(prod.toLowerCase()))
+			{
+				list.add(p);
+			}
+			else if(p.getBrand().toLowerCase().contains(prod.toLowerCase())) {
+				list.add(p);
+			}
+		}
+		if( list.size()<=0)
+		{
+			throw new ProductNotFoundException("Product is not available, try with different product id");
+		
+		}
+		
+		return list ;
+		
+		
+	}
+	private Product searchProductFromNameProductDB(String prodName) throws ProductNotFoundException
+	{
+		if(prodName.isEmpty())
+		{
+			System.err.println("do not enter empty name");
+			return null;
+		}
+		for(Product p :ProductDB.productDB )
+		{
+			if(p.getProdName().contains(prodName))
+			{
+				return p;
+			}
+		}
+		throw new ProductNotFoundException("Product is not available, try with different product Name");
+		
+	}
+	
 	public Product updateProductInProdcutDB(String prodId,Scanner sc) throws ProductNotFoundException
 	{
 			Product p =searchProductFromProductDB(prodId);
@@ -85,7 +150,7 @@ public class ProductReposiotry
 					String id=sc.nextLine();
 					if(!productValidator.validProdId(id))
 					{
-						System.out.println("Please Enter valid Product Id");
+						System.out.println("Please Enter valid Product ");
 						return null;
 					}
 					p.setProdId(id);

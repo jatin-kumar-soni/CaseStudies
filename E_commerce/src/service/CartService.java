@@ -1,11 +1,13 @@
 package service;
 
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Scanner;
 
 import exception.InsufficientStockException;
-import exception.ProductFoundException;
+
+import exception.ProductNotFoundException;
 import model.Customer;
 import model.Product;
 import model.ShoppingCart;
@@ -29,58 +31,71 @@ public class CartService {
 	 * @param scanner
 	 * @author jatin
 	 */
-	public void addToCart(String prod, Scanner sc,Customer c) throws InsufficientStockException,ProductFoundException
+	public void addToCart(String prod, Scanner sc,Customer c) throws InsufficientStockException,ProductNotFoundException
 	{
-		List<Product> shopCart = customerService.searchProductByName(prod);
-
-		  if (shopCart == null || shopCart.isEmpty())
-		    {
-		        
-		        throw new ProductFoundException("Product not found");
-		    }
-		int i = 1;
-		boolean permission = true;
-		while (permission) {
-			System.out.print("Enter Prod name you want to add to cart: ");
-			String addProd = sc.nextLine().trim();
-			for (Product p : shopCart) {
-				if (p.getProdName().equals(addProd)) 
-				{
-					if(p.getQuantity() > 0)
+		try 
+		{
+			List<Product> shopCart = customerService.searchProductByName(prod);
+	
+			  if (shopCart == null || shopCart.isEmpty())
+			    {
+			        
+			        throw new ProductNotFoundException("Product not found");
+			    }
+			int i = 1;
+			boolean permission = true;
+			while (permission) {
+				System.out.print("Enter Prod name you want to add to cart: ");
+				String addProd = sc.nextLine().trim();
+				for (Product p : shopCart) {
+					if (p.getProdName().equals(addProd)) 
 					{
-						cartRepository.addToCartDB(c,p);
-						p.setQuantity(p.getQuantity()-1);
-						System.out.println(i + ". Item is added");
-						i++;
-						break;
+						if(p.getQuantity() > 0)
+						{
+							cartRepository.addToCartDB(c,p);
+						
+							System.out.println(i + ". Item is added");
+							i++;
+							break;
+						}
+						else {
+							throw new InsufficientStockException("Product is out of stock");
+						}
+						
 					}
-					else {
-						throw new InsufficientStockException("Product is out of stock");
-					}
-					
+				}
+	
+				System.out.print("Do you want add more product?(Yes/No): ");
+				String perm = sc.nextLine();
+				if (perm.toLowerCase().equals("yes")) 
+				{
+					shopCart = customerService.searchProductByName(prod);
+	//				customerService.searchProductByName(prod);
+			
+				} else if (perm.toLowerCase().equals("no")) {
+					permission = false;
 				}
 			}
-
-			System.out.print("Do you want add more product?(Yes/No): ");
-			String perm = sc.nextLine();
-			if (perm.toLowerCase().equals("yes")) 
-			{
-				shopCart = customerService.searchProductByName(prod);
-//				customerService.searchProductByName(prod);
-		
-			} else if (perm.toLowerCase().equals("no")) {
-				permission = false;
-			}
+		} catch(InsufficientStockException  | ProductNotFoundException ie )
+		{
+			System.out.println(ie.getMessage());
+			
 		}
+		
 
 	}
 	public void viewCart(Customer c)
 	{
 		cartRepository.viewCartItems(c);
 	}
-	public void removeCart(Customer c)
+	public void removeCart(Customer c,String prod)
 	{
-		cartRepository.removeFromCart(c);
+		try {
+			cartRepository.removeFromCart(c,prod);
+		} catch (ProductNotFoundException e) {
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
 	}
 
 }

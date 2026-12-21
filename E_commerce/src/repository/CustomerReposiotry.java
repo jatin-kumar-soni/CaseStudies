@@ -1,12 +1,13 @@
 package repository;
 
 import java.util.ArrayList;
+
 import java.util.List;
 
 import database.CustomerDB;
 import database.ProductDB;
 import exception.CustomerNotFoundException;
-import exception.ProductFoundException;
+
 import exception.ProductNotFoundException;
 import model.*;
 
@@ -77,16 +78,29 @@ public class CustomerReposiotry {
 		
 		return result.size()>0 ? result : null;
 	}
-	public void searchCustomer(String custId)throws ProductFoundException
+	public void searchCustomer(String custId)throws ProductNotFoundException
 	{
 		for(String id : CustomerDB.customerDB.keySet())
 		{
 			if(CustomerDB.customerDB.containsKey(custId))
 			{
 				Customer c = CustomerDB.customerDB.get(id);
-				throw new ProductFoundException(c.getCustomerId()+"is already exisit");
+				throw new ProductNotFoundException(c.getCustomerId()+"is already exisit");
 			}
 		}
+	}
+	public boolean forgetPassword(String custId,String pass) 
+	{
+		for(String id : CustomerDB.customerDB.keySet())
+		{
+			if(CustomerDB.customerDB.containsKey(custId))
+			{
+				Customer c = CustomerDB.customerDB.get(id);
+				c.setPassword(pass);
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

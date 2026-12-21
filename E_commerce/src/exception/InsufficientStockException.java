@@ -1,6 +1,6 @@
 package exception;
 
-public class InsufficientStockException extends RuntimeException {
+public class InsufficientStockException extends Exception {
 	
 	private String exceptionMsg;
 

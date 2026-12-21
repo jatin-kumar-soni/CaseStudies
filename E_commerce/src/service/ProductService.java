@@ -1,4 +1,6 @@
 package service;
+import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
 
 import Validator.ProductValidator;
@@ -38,7 +40,7 @@ public class ProductService {
 		// validate prodId
 		if(!productValidator.validProdId(p.getProdId()))
 		{
-			System.err.println("\nId should be valid, please enter correct Id\n");
+			System.err.println("\nId should be valid, please enter correct Id,It look like PROD-XXXX\n");
 			return;
 		}
 		// validate category
@@ -83,15 +85,15 @@ public class ProductService {
 		}
 		
 	}
-	public Product searchProducts(String prodId)
+	public Product searchProducts(String prod)
 	{
-		if(!productValidator.validProdId(prodId))
+		if(!productValidator.validProdId(prod))
 		{
 			System.err.println("invalid product id , please correct the product id !!");
 			return null;
 		}
 		try {
-			return productReposiotry.searchProductFromProductDB(prodId);
+			return productReposiotry.searchProductFromProductDB(prod);
 		}
 		catch(ProductNotFoundException e)
 		{
@@ -99,6 +101,43 @@ public class ProductService {
 		}
 		return null;
 		
+	}
+	
+	public void searchALlProducts(String prod)
+	{
+		try {
+			List<Product> searchProds=productReposiotry.searchAllProductFromProductDB(prod);
+			for(Product p : searchProds)
+			{
+				System.out.println(p);
+			}
+			if(searchProds.size() <=0)
+			{
+				return ;
+			}
+		}
+		catch(ProductNotFoundException e)
+		{
+			System.err.println(e.getMessage());
+		}
+		
+			
+		
+	}
+
+	public Product searchProductByName(String name)
+	{
+		try {
+			 if(productReposiotry.searchProductFromProductDB(name)!= null)
+			{
+				return productReposiotry.searchProductFromProductDB(name);
+			}
+		}
+		catch(ProductNotFoundException e  )
+		{
+			System.err.println(e.getMessage());
+		}
+		return null;
 	}
 	public Product updateProduct(String prodId,Scanner sc)
 	{

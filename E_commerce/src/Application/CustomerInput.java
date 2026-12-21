@@ -11,7 +11,7 @@ public class CustomerInput {
 	public static Customer inputData(Scanner sc)
 	{
 		try {
-			sc.nextLine();
+	
 			System.out.print("Enter CustomerId: ");
 			String custId=sc.nextLine();
 			System.out.print("Enter Password: ");
@@ -26,7 +26,7 @@ public class CustomerInput {
 			System.out.print("Enter Address: ");
 			String address=sc.nextLine();
 			
-			Customer customer= new Customer(pass, custId, custId, email, mobile, address);
+			Customer customer= new Customer(pass, custName, custId, email, mobile, address);
 			return customer;
 			}
 			catch(InputMismatchException e)

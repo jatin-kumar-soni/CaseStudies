@@ -1,11 +1,13 @@
 package Application;
 
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Scanner;
 
 import database.ProductDB;
 import exception.InsufficientStockException;
+import exception.ProductNotFoundException;
 import model.Customer;
 import model.Product;
 import service.CartService;
@@ -73,21 +75,24 @@ public class Ecommerce {
 						break;
 					case 3:
 						System.out.println("----Search Product---");
+						
 						sc.nextLine();
-						System.out.print("Enter Product Id: ");
-						String prodId=sc.nextLine();
-						Product searchedProd =productService.searchProducts(prodId);
-						if(searchedProd!=null)
-						{
-							System.out.println("Product is available");
-							System.out.println("Product name: "+searchedProd.getProdName());
-						}
+						System.out.print("Enter Product : ");
+						String prod=sc.nextLine();
+						productService.searchALlProducts(prod);
+//						if(searchedProd!=null)
+//						{
+//							System.out.println("Product is available");
+//							System.out.println("Product name: "+searchedProd.getProdName());
+//						}
 						break;
 					case 4:
 						System.out.println("--------Update Product---------");
 						sc.nextLine();
-						System.out.print("Enter Product Id you want to search:  ");
+						//productService.searchALlProducts(prod);
+						System.out.print("Enter Product  you want to update: ");
 						String id=sc.nextLine();
+						//productService.searchALlProducts(id);
 						if(productService.updateProduct(id,sc)!=null) {
 							System.out.println("product is updated");
 						}
@@ -200,7 +205,7 @@ public class Ecommerce {
 							                try {
 							                cartService.addToCart(prdName, sc,c);
 							                }
-							                catch(InsufficientStockException e)
+							                catch(InsufficientStockException | ProductNotFoundException e)
 							                {
 							                	System.out.println(e.getMessage());
 							                }
@@ -215,7 +220,9 @@ public class Ecommerce {
 
 							            case 5:
 							                System.out.println("Remove Product from Cart");
-							                cartService.removeCart(c);
+							                System.out.print("Which product you want to remove from cart: ");
+							                String prod=sc.nextLine();
+							                cartService.removeCart(c,prod);
 							                break;
 
 							            case 6:
@@ -246,8 +253,14 @@ public class Ecommerce {
 						else {
 							System.out.println("Login failed");
 						}
+						break;
 					case 3:
 						System.out.println("Forget Password");
+						System.out.print("Enter Customer Id:");
+						String cid=sc.nextLine();
+						System.out.println("Enter password: ");
+						String password=sc.nextLine();
+						customerService.forgetPassword(cid,password);
 						break;
 					case 4:
 						System.out.println("TATA , BYE BYE");

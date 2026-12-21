@@ -1,6 +1,6 @@
 package exception;
 
-public class ProductNotFoundException extends RuntimeException 
+public class ProductNotFoundException extends Exception 
 {
 	private String exceptionMsg;
 

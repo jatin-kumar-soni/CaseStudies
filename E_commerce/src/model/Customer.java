@@ -1,5 +1,9 @@
 package model;
 
+/**
+ * This is  model class of customer , which define how a customer look like 
+ */
+
 public class Customer 
 {
 	private String customerName;

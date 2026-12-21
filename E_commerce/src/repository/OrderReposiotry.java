@@ -1,14 +1,31 @@
 package repository;
 
+import java.util.List;
+
+import database.CartDB;
 import database.CustomerDB;
 import database.OrderDB;
 import exception.CustomerNotFoundException;
 import exception.OrderNotFoundException;
 import model.Customer;
 import model.Order;
+import model.ShoppingCart;
 
 public class OrderReposiotry {
+	CartRepository cartRepository;
 	
+	
+	
+	public OrderReposiotry() {
+		super();
+		this.cartRepository = cartRepository;
+	}
+
+	/**
+	 * This Method is responsible for displaying all orders from OrderDB
+	 * @author jatin
+	 * @throws OrderNotFoundException
+	 */
 	public void viewAllOrders() throws OrderNotFoundException
 	{
 		for(Order o : OrderDB.orderDB)
@@ -27,6 +44,17 @@ public class OrderReposiotry {
 			
 			
 		}
+		
+//		public void placeOrder()
+//		{
+//			for(List<ShoppingCart> shopCart: CartDB.cartDB.values() )
+//			{
+//				if(shopCart.size() > 0)
+//				{
+//					
+//				}
+//			}
+//		}
 	}
 
 }

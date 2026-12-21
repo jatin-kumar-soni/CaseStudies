@@ -1,11 +1,13 @@
 package service;
 
 import java.util.ArrayList;
+
 import java.util.List;
 import java.util.Scanner;
 
 import Validator.CustomerValidator;
-import exception.ProductFoundException;
+import database.CustomerDB;
+import exception.CustomerNotFoundException;
 import exception.ProductNotFoundException;
 import model.Customer;
 import model.Product;
@@ -67,7 +69,7 @@ public class CustomerService {
 		}
 		try {
 			customerReposiotry.searchCustomer(c.getCustomerId());
-		} catch (ProductFoundException e) {
+		} catch (ProductNotFoundException e) {
 			System.out.println(e.getMessage());
 			e.printStackTrace();
 		}
@@ -154,8 +156,26 @@ public class CustomerService {
 	
 	public void viewCustomer()
 	{
-		customerReposiotry.viewAllCustomers();
+		try {
+			customerReposiotry.viewAllCustomers();
+		} catch (CustomerNotFoundException e) {
+			System.out.println(e.getMessage());
+			e.printStackTrace();
+		}
 	}
+	
+	public void forgetPassword(String cid,String pass)
+	{
+		if(customerReposiotry.forgetPassword(cid, pass))
+		{
+			System.out.println("Password changed successfully");
+		}
+		else {
+			System.out.println("Failed to changed password");
+		}
+	}
+	
+	
 	
 
 }

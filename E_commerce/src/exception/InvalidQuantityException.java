@@ -1,6 +1,6 @@
 package exception;
 
-public class InvalidQuantityException extends RuntimeException{
+public class InvalidQuantityException extends Exception{
 	
 	private String exceptionMsg;
 

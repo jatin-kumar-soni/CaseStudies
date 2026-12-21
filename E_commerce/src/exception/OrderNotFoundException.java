@@ -1,6 +1,6 @@
 package exception;
 
-public class OrderNotFoundException extends RuntimeException {
+public class OrderNotFoundException extends Exception {
 	String msg;
 	public OrderNotFoundException(String msg)
 	{

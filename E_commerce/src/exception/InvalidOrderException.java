@@ -1,6 +1,6 @@
 package exception;
 
-public class InvalidOrderException extends RuntimeException {
+public class InvalidOrderException extends Exception {
 	
 	private String exceptionMsg;
 
